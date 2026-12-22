@@ -1,0 +1,27 @@
+# macOS & IDE
+.DS_Store
+.idea/
+*.iml
+captures/
+
+# Android / Gradle
+.gradle/
+.kotlin/
+**/build/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.jks
+*.keystore
+
+# Xcode / iOS
+ios/KansoRemote.xcodeproj/xcuserdata/
+ios/KansoRemote.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcuserstate
+DerivedData/
+*.ipa
+*.dSYM.zip
+*.dSYM

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KansoTV</string>
+    <string name="brand_title">KansoTV</string>
+    <string name="tv_title">TV</string>
+    <string name="tv_subtitle">สลับไปดูทีวี / ช่องสัญญาณหลัก</string>
+    <string name="tv_badge">Live TV</string>
+    <string name="youtube_title">YouTube</string>
+    <string name="youtube_subtitle">เปิดแอป YouTube ทันที</string>
+    <string name="youtube_badge">Streaming</string>
+    <string name="section_tools">ระบบและเครื่องมือ</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">ตั้งค่าเครื่อง</string>
+    <string name="browser_title">Browser</string>
+    <string name="browser_subtitle">เว็บเบราว์เซอร์</string>
+    <string name="all_apps_title">แอปทั้งหมด</string>
+    <string name="all_apps_subtitle">เปิดเมื่อต้องการใช้</string>
+    <string name="drawer_title">แอปทั้งหมดในเครื่อง</string>
+    <string name="drawer_hint">กดค้างที่แอปหรือกดปุ่ม ★ เพื่อปักหมุดไว้หน้าหลัก</string>
+    <string name="back_home">กลับหน้าหลัก</string>
+    <string name="pinned_label">หน้าหลัก</string>
+    <string name="net_offline">ไม่ได้เชื่อมต่อ</string>
+    <string name="net_wifi">Wi-Fi</string>
+    <string name="net_ethernet">LAN / Ethernet</string>
+    <string name="net_online">เชื่อมต่อแล้ว</string>
+    <string name="launch_error">ไม่สามารถเปิดแอปนี้ได้</string>
+    <string name="pin_added">เพิ่มไว้หน้าหลักแล้ว</string>
+    <string name="pin_removed">นำออกจากหน้าหลักแล้ว</string>
+    <string name="pin_limit">ปักหมุดเพิ่มได้สูงสุด 3 แอป</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="kanso_bg">#07090D</color>
+    <color name="kanso_bg_mid">#0C1017</color>
+    <color name="kanso_text_primary">#F8FAFC</color>
+    <color name="kanso_text_secondary">#94A3B8</color>
+    <color name="kanso_text_muted">#64748B</color>
+    <color name="kanso_focus_border">#CC7DD3FC</color>
+    <color name="kanso_sky">#38BDF8</color>
+    <color name="kanso_sky_soft">#BAE6FD</color>
+    <color name="kanso_rose">#FB7185</color>
+    <color name="kanso_emerald">#34D399</color>
+    <color name="kanso_amber">#FBBF24</color>
+</resources>

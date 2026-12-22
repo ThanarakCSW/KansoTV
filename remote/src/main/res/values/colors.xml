@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="launcher_bg">#090A0D</color>
+    <color name="bg_base">#060608</color>
+    <color name="bg_card">#0D0E12</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#A1A1AA</color>
+    <color name="text_muted">#71717A</color>
+    <color name="accent_sky">#EF4444</color>
+    <color name="accent_rose">#EF4444</color>
+    <color name="accent_red">#EF4444</color>
+    <color name="accent_red_light">#FCA5A5</color>
+    <color name="status_ok">#34D399</color>
+    <color name="status_warn">#FBBF24</color>
+    <color name="status_err">#EF4444</color>
+</resources>

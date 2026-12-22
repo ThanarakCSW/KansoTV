@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KansoRemote</string>
+    <string name="default_host">192.168.0.104:5555</string>
+    <string name="status_disconnected">แตะลองใหม่</string>
+    <string name="status_connecting">กำลังเชื่อม...</string>
+    <string name="status_scanning">กำลังหาทีวี...</string>
+    <string name="status_waiting_auth">กด Allow บนทีวี</string>
+    <string name="status_busy">เครื่องอื่นใช้อยู่</string>
+    <string name="status_connected">TV พร้อม</string>
+    <string name="voice_prompt">สั่งการด้วยเสียง</string>
+    <string name="voice_listening">กำลังฟัง... พูดคำสั่งได้เลย</string>
+    <string name="voice_hint">แตะพูด เช่น \"ดูทีวี\" • \"เปิดยูทูบ\" • \"ค้นหา...\"</string>
+    <string name="voice_orb_brand">Kanso Voice</string>
+    <string name="voice_orb_hints">ลองพูด: \"ดูทีวี\", \"เปิดยูทูบ\", \"ค้นหา เพลงชิลล์\", \"เพิ่มเสียง\"</string>
+    <string name="voice_cancel">ปิด / ยกเลิก</string>
+    <string name="text_hint">พิมพ์ชื่อคลิปภาษาไทย หรือข้อความภาษาอังกฤษ...</string>
+    <string name="btn_type">ส่งข้อความ (อังกฤษ)</string>
+    <string name="btn_yt_search">ค้นหาใน YouTube</string>
+    <string name="ip_dialog_title">ตั้งค่า IP ทีวี (ADB)</string>
+    <string name="ip_dialog_hint">เช่น 192.168.0.104:5555</string>
+</resources>
