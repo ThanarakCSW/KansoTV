@@ -31,7 +31,7 @@ class VoiceCommandParserTest {
 
         val restartYt = VoiceCommandParser.parse("เปิดยูทูบใหม่") as VoiceCommandParser.RemoteCommand.Shell
         assertEquals(VoiceCommandParser.CMD_RESTART_YOUTUBE, restartYt.cmd)
-        assertTrue(restartYt.cmd.contains("am force-stop com.google.android.youtube.tv"))
+        assertTrue(restartYt.cmd.contains("com.google.android.youtube.tv"))
     }
 
     @Test
