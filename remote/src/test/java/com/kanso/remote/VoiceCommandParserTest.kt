@@ -24,6 +24,14 @@ class VoiceCommandParserTest {
         val vol = VoiceCommandParser.parse("เพิ่มเสียง") as VoiceCommandParser.RemoteCommand.Key
         assertEquals(KeyEvent.KEYCODE_VOLUME_UP, vol.keyCode)
         assertEquals(2, vol.repeat)
+
+        val clearRam = VoiceCommandParser.parse("ล้างแรม") as VoiceCommandParser.RemoteCommand.Shell
+        assertEquals(VoiceCommandParser.CMD_CLEAR_RAM, clearRam.cmd)
+        assertTrue(clearRam.cmd.contains("am kill-all"))
+
+        val restartYt = VoiceCommandParser.parse("เปิดยูทูบใหม่") as VoiceCommandParser.RemoteCommand.Shell
+        assertEquals(VoiceCommandParser.CMD_RESTART_YOUTUBE, restartYt.cmd)
+        assertTrue(restartYt.cmd.contains("am force-stop com.google.android.youtube.tv"))
     }
 
     @Test

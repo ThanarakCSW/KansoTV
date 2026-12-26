@@ -292,16 +292,39 @@ struct ContentView: View {
                 adb.sendShell(VoiceCommandParser.cmdTV)
             }
 
-            shortcutTile(
-                title: "YouTube",
-                subtitle: "เปิดทันที",
-                badgeText: "APP",
-                showLiveDot: false,
-                iconName: "play.rectangle.fill",
-                isCrimson: true,
-                compact: compact
-            ) {
-                adb.sendShell(VoiceCommandParser.cmdYouTube)
+            ZStack(alignment: .topTrailing) {
+                shortcutTile(
+                    title: "YouTube",
+                    subtitle: "เปิดทันที",
+                    badgeText: "↻ รีสตาร์ท",
+                    showLiveDot: false,
+                    hideBadge: true,
+                    iconName: "play.rectangle.fill",
+                    isCrimson: true,
+                    compact: compact
+                ) {
+                    adb.sendShell(VoiceCommandParser.cmdYouTube)
+                }
+
+                Button {
+                    tap()
+                    voiceSummary = "กำลังล้างแอปค้างและรีสตาร์ท YouTube..."
+                    adb.sendShell(VoiceCommandParser.cmdRestartYouTube)
+                } label: {
+                    Text("↻ รีสตาร์ท")
+                        .font(.system(size: 10.5, weight: .semibold))
+                        .foregroundColor(crimsonLight)
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 5)
+                        .background(crimson.opacity(0.20))
+                        .overlay(
+                            Capsule().stroke(crimson.opacity(0.42), lineWidth: 1)
+                        )
+                        .clipShape(Capsule())
+                }
+                .buttonStyle(TactileButtonStyle(pressedScale: 0.90))
+                .padding(.top, compact ? 11 : 13)
+                .padding(.trailing, 13)
             }
         }
     }
@@ -311,6 +334,7 @@ struct ContentView: View {
         subtitle: String,
         badgeText: String,
         showLiveDot: Bool,
+        hideBadge: Bool = false,
         iconName: String,
         isCrimson: Bool,
         compact: Bool,
@@ -355,6 +379,7 @@ struct ContentView: View {
                         Capsule().stroke(isCrimson ? crimson.opacity(0.36) : Color.white.opacity(0.18), lineWidth: 1)
                     )
                     .clipShape(Capsule())
+                    .opacity(hideBadge ? 0 : 1)
                 }
 
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
@@ -392,15 +417,19 @@ struct ContentView: View {
     }
 
     private func secondaryDock(compact: Bool) -> some View {
-        HStack(spacing: 8) {
-            dockItem("หน้าหลัก", systemIcon: "house", iconColor: crimsonLight, compact: compact) {
+        HStack(spacing: 6) {
+            dockItem("หน้าหลัก", systemIcon: "house", iconColor: crimsonLight, textColor: .white, compact: compact) {
                 adb.sendShell(VoiceCommandParser.cmdHome)
             }
-            dockItem("ตั้งค่า", systemIcon: "slider.horizontal.3", iconColor: Color(white: 0.72), compact: compact) {
+            dockItem("ตั้งค่า", systemIcon: "slider.horizontal.3", iconColor: Color(white: 0.72), textColor: Color(white: 0.85), compact: compact) {
                 adb.sendShell(VoiceCommandParser.cmdSettings)
             }
-            dockItem("Browser", systemIcon: "globe", iconColor: .white, compact: compact) {
+            dockItem("Browser", systemIcon: "globe", iconColor: .white, textColor: .white, compact: compact) {
                 adb.sendShell(VoiceCommandParser.cmdBrowser)
+            }
+            dockItem("ล้าง RAM", systemIcon: "bolt.fill", iconColor: crimsonLight, textColor: crimsonLight, compact: compact) {
+                voiceSummary = "ล้าง RAM และปิดแอปค้างบนทีวีแล้ว"
+                adb.sendShell(VoiceCommandParser.cmdClearRam)
             }
         }
     }
@@ -409,6 +438,7 @@ struct ContentView: View {
         _ title: String,
         systemIcon: String,
         iconColor: Color,
+        textColor: Color = .white,
         compact: Bool,
         action: @escaping () -> Void
     ) -> some View {
@@ -416,19 +446,19 @@ struct ContentView: View {
             tap()
             action()
         } label: {
-            HStack(spacing: 6) {
+            HStack(spacing: 4) {
                 Image(systemName: systemIcon)
-                    .font(.system(size: 13, weight: .medium))
+                    .font(.system(size: 12.5, weight: .medium))
                     .foregroundColor(iconColor)
                 Text(title)
-                    .font(.system(size: 12, weight: .medium))
-                    .foregroundColor(.white)
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundColor(textColor)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.85)
+                    .minimumScaleFactor(0.80)
             }
             .frame(maxWidth: .infinity)
             .frame(height: compact ? 38 : 40)
-            .padding(.horizontal, 6)
+            .padding(.horizontal, 4)
             .background(hardwareFill)
             .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.white.opacity(0.12), lineWidth: 1))
             .clipShape(RoundedRectangle(cornerRadius: 14))

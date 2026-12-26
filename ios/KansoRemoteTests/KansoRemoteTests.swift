@@ -58,5 +58,13 @@ final class KansoRemoteTests: XCTestCase {
         }
         XCTAssertNil(VoiceCommandParser.buildAsciiInputCommand("สวัสดี"))
         XCTAssertEqual(VoiceCommandParser.buildAsciiInputCommand("hello world"), "input text \"hello%sworld\"")
+        XCTAssertEqual(
+            VoiceCommandParser.parse("ล้างแรม"),
+            .shell(cmd: VoiceCommandParser.cmdClearRam, displayLabel: "ล้าง RAM ทีวี")
+        )
+        XCTAssertEqual(
+            VoiceCommandParser.parse("เปิดยูทูบใหม่"),
+            .shell(cmd: VoiceCommandParser.cmdRestartYouTube, displayLabel: "รีสตาร์ท YouTube")
+        )
     }
 }

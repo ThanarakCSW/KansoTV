@@ -31,6 +31,8 @@ enum VoiceCommandParser {
     static let cmdHome = "am start -n com.kanso.tv/.MainActivity"
     static let cmdSettings = "am start -a android.settings.SETTINGS"
     static let cmdBrowser = "am start -n com.android.chrome/com.google.android.apps.chrome.Main"
+    static let cmdClearRam = "am kill-all >/dev/null 2>&1; am force-stop com.android.chrome >/dev/null 2>&1; am force-stop com.android.browser >/dev/null 2>&1; am force-stop com.android.tv >/dev/null 2>&1; am force-stop com.google.android.tv >/dev/null 2>&1; am force-stop com.google.android.tvlauncher >/dev/null 2>&1; am force-stop com.google.android.leanbacklauncher >/dev/null 2>&1; am force-stop com.android.tv.settings >/dev/null 2>&1"
+    static let cmdRestartYouTube = "am kill-all >/dev/null 2>&1; am force-stop com.google.android.youtube.tv >/dev/null 2>&1; am force-stop com.google.android.youtube >/dev/null 2>&1; am force-stop com.teamsmart.videomanager.tv >/dev/null 2>&1; am force-stop com.android.chrome >/dev/null 2>&1; am force-stop com.android.tv >/dev/null 2>&1; sleep 0.3; am start -n com.google.android.youtube.tv/com.google.android.apps.youtube.tv.cobalt.activity.ShellActivity || am start -a android.intent.action.VIEW -d https://www.youtube.com com.google.android.youtube.tv || am start -n com.teamsmart.videomanager.tv/.MainActivity"
 
     static func parse(_ rawInput: String) -> RemoteCommand {
         let text = rawInput.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -53,6 +55,12 @@ enum VoiceCommandParser {
             return buildWebSearchCommand(query)
         }
 
+        if matchesAny(lower, ["รีสตาร์ทยูทูบ", "รีสตาร์ท ยูทูบ", "รีเซ็ตยูทูบ", "เปิดยูทูบใหม่", "restart youtube"]) {
+            return .shell(cmd: cmdRestartYouTube, displayLabel: "รีสตาร์ท YouTube")
+        }
+        if matchesAny(lower, ["ล้างแรม", "เคลียร์แรม", "เคลียร์ ram", "ล้าง ram", "บูสต์ทีวี", "clear ram", "boost tv"]) {
+            return .shell(cmd: cmdClearRam, displayLabel: "ล้าง RAM ทีวี")
+        }
         if matchesAny(lower, ["ดูทีวี", "เปิดทีวี", "ช่องทีวี", "ทีวี", "watch tv", "live tv", "tv"]) {
             return .shell(cmd: cmdTV, displayLabel: "เปิด TV")
         }

@@ -549,14 +549,25 @@ class MainActivity : Activity() {
     }
 
     private fun setupRemoteButtons() {
-        bindShellButton(R.id.btn_tv, "am start -n com.android.tv/.TvActivity")
-        bindShellButton(
-            R.id.btn_youtube,
-            "am start -n com.google.android.youtube.tv/com.google.android.apps.youtube.tv.cobalt.activity.ShellActivity"
-        )
-        bindShellButton(R.id.btn_home, "am start -n com.kanso.tv/.MainActivity")
-        bindShellButton(R.id.btn_settings, "am start -a android.settings.SETTINGS")
-        bindShellButton(R.id.btn_browser, "am start -n com.android.chrome/com.google.android.apps.chrome.Main")
+        bindShellButton(R.id.btn_tv, VoiceCommandParser.CMD_TV)
+        bindShellButton(R.id.btn_youtube, VoiceCommandParser.CMD_YOUTUBE)
+        bindShellButton(R.id.btn_home, VoiceCommandParser.CMD_HOME)
+        bindShellButton(R.id.btn_settings, VoiceCommandParser.CMD_SETTINGS)
+        bindShellButton(R.id.btn_browser, VoiceCommandParser.CMD_BROWSER)
+
+        findViewById<View>(R.id.btn_restart_youtube).setOnClickListener { v ->
+            v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+            tvVoiceResult.text = "กำลังล้างแอปค้างและรีสตาร์ท YouTube..."
+            showToast("กำลังรีสตาร์ท YouTube บนทีวี...")
+            sendShell(VoiceCommandParser.CMD_RESTART_YOUTUBE)
+        }
+
+        findViewById<View>(R.id.btn_clear_ram).setOnClickListener { v ->
+            v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+            tvVoiceResult.text = "ล้าง RAM และปิดแอปค้างบนทีวีแล้ว"
+            showToast("ส่งคำสั่งล้าง RAM ทีวีเรียบร้อย")
+            sendShell(VoiceCommandParser.CMD_CLEAR_RAM)
+        }
 
         bindKeyButton(R.id.btn_up, KeyEvent.KEYCODE_DPAD_UP)
         bindKeyButton(R.id.btn_down, KeyEvent.KEYCODE_DPAD_DOWN)
@@ -697,9 +708,11 @@ class MainActivity : Activity() {
         attachPressScale(R.id.btn_voice, 0.98f)
         attachPressScale(R.id.btn_tv, 0.96f)
         attachPressScale(R.id.btn_youtube, 0.96f)
+        attachPressScale(R.id.btn_restart_youtube, 0.90f)
         attachPressScale(R.id.btn_home, 0.95f)
         attachPressScale(R.id.btn_settings, 0.95f)
         attachPressScale(R.id.btn_browser, 0.95f)
+        attachPressScale(R.id.btn_clear_ram, 0.95f)
         attachPressScale(R.id.btn_back, 0.95f)
         attachPressScale(R.id.btn_play_pause, 0.95f)
         attachPressScale(R.id.btn_mute, 0.94f)

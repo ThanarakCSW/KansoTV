@@ -14,11 +14,13 @@ internal object VoiceCommandParser {
         data class Unmatched(val rawText: String) : RemoteCommand(rawText)
     }
 
-    private const val CMD_TV = "am start -n com.android.tv/.TvActivity"
-    private const val CMD_YOUTUBE = "am start -n com.google.android.youtube.tv/com.google.android.apps.youtube.tv.cobalt.activity.ShellActivity"
-    private const val CMD_HOME = "am start -n com.kanso.tv/.MainActivity"
-    private const val CMD_SETTINGS = "am start -a android.settings.SETTINGS"
-    private const val CMD_BROWSER = "am start -n com.android.chrome/com.google.android.apps.chrome.Main"
+    const val CMD_TV = "am start -n com.android.tv/.TvActivity"
+    const val CMD_YOUTUBE = "am start -n com.google.android.youtube.tv/com.google.android.apps.youtube.tv.cobalt.activity.ShellActivity"
+    const val CMD_HOME = "am start -n com.kanso.tv/.MainActivity"
+    const val CMD_SETTINGS = "am start -a android.settings.SETTINGS"
+    const val CMD_BROWSER = "am start -n com.android.chrome/com.google.android.apps.chrome.Main"
+    const val CMD_CLEAR_RAM = "am kill-all >/dev/null 2>&1; am force-stop com.android.chrome >/dev/null 2>&1; am force-stop com.android.browser >/dev/null 2>&1; am force-stop com.android.tv >/dev/null 2>&1; am force-stop com.google.android.tv >/dev/null 2>&1; am force-stop com.google.android.tvlauncher >/dev/null 2>&1; am force-stop com.google.android.leanbacklauncher >/dev/null 2>&1; am force-stop com.android.tv.settings >/dev/null 2>&1"
+    const val CMD_RESTART_YOUTUBE = "am kill-all >/dev/null 2>&1; am force-stop com.google.android.youtube.tv >/dev/null 2>&1; am force-stop com.google.android.youtube >/dev/null 2>&1; am force-stop com.teamsmart.videomanager.tv >/dev/null 2>&1; am force-stop com.android.chrome >/dev/null 2>&1; am force-stop com.android.tv >/dev/null 2>&1; sleep 0.3; am start -n com.google.android.youtube.tv/com.google.android.apps.youtube.tv.cobalt.activity.ShellActivity || am start -a android.intent.action.VIEW -d https://www.youtube.com com.google.android.youtube.tv || am start -n com.teamsmart.videomanager.tv/.MainActivity"
 
     fun parse(rawInput: String): RemoteCommand {
         val text = rawInput.trim()
@@ -39,6 +41,12 @@ internal object VoiceCommandParser {
             return buildWebSearchCommand(query)
         }
 
+        if (matchesAny(lower, listOf("รีสตาร์ทยูทูบ", "รีสตาร์ท ยูทูบ", "รีเซ็ตยูทูบ", "เปิดยูทูบใหม่", "restart youtube"))) {
+            return RemoteCommand.Shell(CMD_RESTART_YOUTUBE, "รีสตาร์ท YouTube")
+        }
+        if (matchesAny(lower, listOf("ล้างแรม", "เคลียร์แรม", "เคลียร์ ram", "ล้าง ram", "บูสต์ทีวี", "clear ram", "boost tv"))) {
+            return RemoteCommand.Shell(CMD_CLEAR_RAM, "ล้าง RAM ทีวี")
+        }
         if (matchesAny(lower, listOf("ดูทีวี", "เปิดทีวี", "ช่องทีวี", "ทีวี", "watch tv", "live tv", "tv"))) {
             return RemoteCommand.Shell(CMD_TV, "เปิด TV")
         }

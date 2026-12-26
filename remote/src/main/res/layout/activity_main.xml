@@ -338,17 +338,20 @@
                             android:layout_weight="1" />
 
                         <TextView
+                            android:id="@+id/btn_restart_youtube"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_badge_app"
+                            android:clickable="true"
+                            android:focusable="true"
                             android:fontFamily="sans-serif-medium"
-                            android:paddingLeft="8dp"
-                            android:paddingTop="3dp"
-                            android:paddingRight="8dp"
-                            android:paddingBottom="3dp"
-                            android:text="APP"
+                            android:paddingLeft="9dp"
+                            android:paddingTop="5dp"
+                            android:paddingRight="9dp"
+                            android:paddingBottom="5dp"
+                            android:text="↻ รีสตาร์ท"
                             android:textColor="@color/accent_red_light"
-                            android:textSize="10sp" />
+                            android:textSize="10.5sp" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -382,7 +385,7 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Compact 3-Button System Dock -->
+            <!-- Compact 4-Button System & Boost Dock -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -401,26 +404,26 @@
                     android:gravity="center"
                     android:minHeight="40dp"
                     android:orientation="horizontal"
-                    android:paddingLeft="8dp"
+                    android:paddingLeft="4dp"
                     android:paddingTop="8dp"
-                    android:paddingRight="8dp"
+                    android:paddingRight="4dp"
                     android:paddingBottom="8dp">
 
                     <ImageView
-                        android:layout_width="15dp"
-                        android:layout_height="15dp"
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_home_sm" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginLeft="6dp"
+                        android:layout_marginLeft="4dp"
                         android:ellipsize="end"
                         android:maxLines="1"
                         android:text="หน้าหลัก"
                         android:textColor="@color/text_primary"
-                        android:textSize="12sp" />
+                        android:textSize="11sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -435,30 +438,64 @@
                     android:gravity="center"
                     android:minHeight="40dp"
                     android:orientation="horizontal"
-                    android:paddingLeft="8dp"
+                    android:paddingLeft="4dp"
                     android:paddingTop="8dp"
-                    android:paddingRight="8dp"
+                    android:paddingRight="4dp"
                     android:paddingBottom="8dp">
 
                     <ImageView
-                        android:layout_width="15dp"
-                        android:layout_height="15dp"
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_settings_sm" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginLeft="6dp"
+                        android:layout_marginLeft="4dp"
                         android:ellipsize="end"
                         android:maxLines="1"
                         android:text="ตั้งค่า"
                         android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
+                        android:textSize="11sp" />
                 </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/btn_browser"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:minHeight="40dp"
+                    android:orientation="horizontal"
+                    android:paddingLeft="4dp"
+                    android:paddingTop="8dp"
+                    android:paddingRight="4dp"
+                    android:paddingBottom="8dp">
+
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_browser_sm" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="4dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="Browser"
+                        android:textColor="@color/text_primary"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/btn_clear_ram"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -468,26 +505,26 @@
                     android:gravity="center"
                     android:minHeight="40dp"
                     android:orientation="horizontal"
-                    android:paddingLeft="8dp"
+                    android:paddingLeft="4dp"
                     android:paddingTop="8dp"
-                    android:paddingRight="8dp"
+                    android:paddingRight="4dp"
                     android:paddingBottom="8dp">
 
                     <ImageView
-                        android:layout_width="15dp"
-                        android:layout_height="15dp"
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
                         android:contentDescription="@null"
-                        android:src="@drawable/ic_browser_sm" />
+                        android:src="@drawable/ic_boost_sm" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginLeft="6dp"
+                        android:layout_marginLeft="4dp"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="Browser"
-                        android:textColor="@color/text_primary"
-                        android:textSize="12sp" />
+                        android:text="ล้าง RAM"
+                        android:textColor="@color/accent_red_light"
+                        android:textSize="11sp" />
                 </LinearLayout>
             </LinearLayout>
 
