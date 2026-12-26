@@ -129,19 +129,21 @@ internal class AdbTcpClient(
 
     fun sendKeyAsync(keyCode: Int, repeat: Int = 1, onDone: ((Boolean, String?) -> Unit)? = null) {
         commandExecutor.execute {
-            var ok = true
-            for (i in 0 until repeat.coerceAtLeast(1)) {
-                if (bridgeReady) {
-                    if (!writeBridgeLine("k $keyCode\n")) {
-                        ok = false
-                        break
-                    }
-                } else {
+            val count = repeat.coerceAtLeast(1)
+            val ok = if (bridgeReady) {
+                val payload = buildString(count * 8) {
+                    repeat(count) { append("k ").append(keyCode).append('\n') }
+                }
+                writeBridgeLine(payload)
+            } else {
+                var allOk = true
+                for (i in 0 until count) {
                     if (!runShellInternal("input keyevent $keyCode")) {
-                        ok = false
+                        allOk = false
                         break
                     }
                 }
+                allOk
             }
             if (onDone != null) {
                 mainHandler.post { onDone(ok, if (ok) null else "ยังไม่ได้เชื่อมต่อทีวี") }
@@ -260,16 +262,19 @@ internal class AdbTcpClient(
         try {
             sock.soTimeout = 8000
             val localId = nextLocalId.getAndIncrement()
+            val bootCmd =
+                "P=\$(pm path com.kanso.tv | head -n 1); P=\${P#package:}; " +
+                "if [ -n \"\$P\" ]; then CLASSPATH=\"\$P\" exec app_process / com.kanso.tv.RemoteShellBridge; " +
+                "else echo KANSO_NO_BRIDGE; fi"
             AdbProtocol.writePacket(
                 outStream,
                 AdbProtocol.A_OPEN,
                 localId,
                 0,
-                "shell:\u0000".toByteArray(Charsets.UTF_8)
+                "shell:$bootCmd\u0000".toByteArray(Charsets.UTF_8)
             )
 
             var remoteId = 0
-            var launched = false
             val buf = StringBuilder()
             val deadline = System.currentTimeMillis() + 8000
 
@@ -279,28 +284,14 @@ internal class AdbTcpClient(
                 when (pkt.command) {
                     AdbProtocol.A_OKAY -> {
                         remoteId = pkt.arg0
-                        if (!launched) {
-                            launched = true
-                            val bootCmd =
-                                "P=\$(pm path com.kanso.tv | head -n 1); P=\${P#package:}; " +
-                                "if [ -n \"\$P\" ]; then CLASSPATH=\"\$P\" exec app_process / com.kanso.tv.RemoteShellBridge; " +
-                                "else echo NO_BRIDGE; fi\n"
-                            AdbProtocol.writePacket(
-                                outStream,
-                                AdbProtocol.A_WRTE,
-                                localId,
-                                remoteId,
-                                bootCmd.toByteArray(Charsets.UTF_8)
-                            )
-                        }
                     }
                     AdbProtocol.A_WRTE -> {
                         if (remoteId != 0) {
                             AdbProtocol.writePacket(outStream, AdbProtocol.A_OKAY, localId, remoteId)
                         }
                         buf.append(String(pkt.data, Charsets.UTF_8))
-                        val text = buf.toString()
-                        if (text.contains("READY")) {
+                        val lines = buf.toString().lineSequence().map { it.trim() }.toList()
+                        if (lines.any { it == "READY" }) {
                             bridgeLocalId = localId
                             bridgeRemoteId = remoteId
                             bridgeAwaitingOkay = false
@@ -308,7 +299,7 @@ internal class AdbTcpClient(
                             startReaderThread(inStream, outStream)
                             return
                         }
-                        if (text.contains("NO_BRIDGE")) {
+                        if (lines.any { it == "KANSO_NO_BRIDGE" }) {
                             if (remoteId != 0) {
                                 AdbProtocol.writePacket(outStream, AdbProtocol.A_CLSE, localId, remoteId)
                             }

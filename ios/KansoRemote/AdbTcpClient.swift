@@ -119,10 +119,12 @@ final class AdbTcpClient: ObservableObject {
     func sendKey(_ keyCode: Int, repeatCount: Int = 1) {
         commandQueue.async { [weak self] in
             guard let self else { return }
-            for _ in 0..<max(1, repeatCount) {
-                if self.isBridgeReady() {
-                    if !self.writeBridgeLine("k \(keyCode)\n") { break }
-                } else {
+            let count = max(1, repeatCount)
+            if self.isBridgeReady() {
+                let payload = Array(repeating: "k \(keyCode)\n", count: count).joined()
+                _ = self.writeBridgeLine(payload)
+            } else {
+                for _ in 0..<count {
                     if !self.runShellInternal("input keyevent \(keyCode)") { break }
                 }
             }
@@ -222,16 +224,19 @@ final class AdbTcpClient: ObservableObject {
     private func startBridgeIfAvailable(fd: Int32) {
         do {
             let localId = allocateLocalId()
+            let bootCmd =
+                "P=$(pm path com.kanso.tv | head -n 1); P=${P#package:}; " +
+                "if [ -n \"$P\" ]; then CLASSPATH=\"$P\" exec app_process / com.kanso.tv.RemoteShellBridge; " +
+                "else echo KANSO_NO_BRIDGE; fi"
             try writePacket(
                 fd: fd,
                 command: AdbProtocol.aOPEN,
                 arg0: localId,
                 arg1: 0,
-                data: "shell:\0".data(using: .utf8) ?? Data()
+                data: "shell:\(bootCmd)\0".data(using: .utf8) ?? Data()
             )
 
             var remoteId: UInt32 = 0
-            var launched = false
             var accumulated = ""
             let deadline = Date().addingTimeInterval(8.0)
 
@@ -241,20 +246,6 @@ final class AdbTcpClient: ObservableObject {
                 switch pkt.command {
                 case AdbProtocol.aOKAY:
                     remoteId = pkt.arg0
-                    if !launched {
-                        launched = true
-                        let bootCmd =
-                            "P=$(pm path com.kanso.tv | head -n 1); P=${P#package:}; " +
-                            "if [ -n \"$P\" ]; then CLASSPATH=\"$P\" exec app_process / com.kanso.tv.RemoteShellBridge; " +
-                            "else echo NO_BRIDGE; fi\n"
-                        try writePacket(
-                            fd: fd,
-                            command: AdbProtocol.aWRTE,
-                            arg0: localId,
-                            arg1: remoteId,
-                            data: bootCmd.data(using: .utf8) ?? Data()
-                        )
-                    }
                 case AdbProtocol.aWRTE:
                     if remoteId != 0 {
                         try writePacket(fd: fd, command: AdbProtocol.aOKAY, arg0: localId, arg1: remoteId)
@@ -262,7 +253,10 @@ final class AdbTcpClient: ObservableObject {
                     if let chunk = String(data: pkt.data, encoding: .utf8) {
                         accumulated += chunk
                     }
-                    if accumulated.contains("READY") {
+                    let lines = accumulated
+                        .components(separatedBy: .newlines)
+                        .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+                    if lines.contains("READY") {
                         flowCond.lock()
                         bridgeLocalId = localId
                         bridgeRemoteId = remoteId
@@ -272,7 +266,7 @@ final class AdbTcpClient: ObservableObject {
                         startReaderThread(fd: fd)
                         return
                     }
-                    if accumulated.contains("NO_BRIDGE") {
+                    if lines.contains("KANSO_NO_BRIDGE") {
                         if remoteId != 0 {
                             try? writePacket(fd: fd, command: AdbProtocol.aCLSE, arg0: localId, arg1: remoteId)
                         }
